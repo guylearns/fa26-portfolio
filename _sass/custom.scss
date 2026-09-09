@@ -1,0 +1,232 @@
+// Default to light theme
+$primary-color: #3a3f58;
+$background-color: #f7f8fa;
+$text-color: #333;
+$link-color: #3a3f58;
+
+// Set theme colors based on the color_scheme variable
+@if $color_scheme == 'dark' {
+  $primary-color: #333;
+  $background-color: #000;
+  $text-color: #fff;
+  $link-color: #8ab4f8; // links stay light so they are readable on black
+} @else if $color_scheme == 'aqua' {
+  $primary-color: #3f6472;
+  $background-color: #eff6e0;
+  $text-color: #01161e;
+  $link-color: #3f6472;
+} @else if $color_scheme == 'desert' {
+  $primary-color: #7a4444;
+  $background-color: #f6f1e0;
+  $text-color: #1e0101;
+  $link-color: #7a4444;
+}
+
+// Bootstrap's .navbar-dark colours nav links at 55% white, which is too faint
+// to read on the lighter schemes. 85% still marks the active page as brighter.
+.navbar-dark {
+  --bs-navbar-color: rgba(255, 255, 255, 0.85);
+  --bs-navbar-hover-color: #fff;
+  --bs-navbar-toggler-border-color: rgba(255, 255, 255, 0.5);
+}
+
+// The menu button's icon comes from Bootstrap at the same faint 55% white.
+.navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.85%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+// Links inside the page body, which Bootstrap would otherwise leave bright blue.
+main a {
+  color: $link-color;
+}
+
+// Bootstrap sets no max-width on images — only its opt-in .img-fluid class does,
+// and nothing here uses it. Without this, a plain ![](my-photo.jpg) in a project
+// page runs off the side of the page at whatever width the camera produced.
+main img {
+  max-width: 100%;
+  height: auto;
+}
+
+
+.navbar, h1, h2, h3, h4, h5, h6 {
+  font-family: 'Merriweather', serif;
+  font-weight: 700;
+}
+
+h1 {
+  margin-bottom: 25px;
+}
+
+body {
+  font-family: 'Merriweather', Georgia, 'Times New Roman', serif;
+  line-height: 1.6;
+  background-color: $background-color;
+  color: $text-color;
+  margin: 0;
+  padding: 0;
+}
+
+header, footer {
+  padding: 10px 5px;
+  background: $primary-color;
+}
+
+header {
+  margin-bottom: 40px;
+}
+
+footer {
+  text-align: center;
+  margin-top: 40px;
+  font-size: 0.9em;
+}
+
+.container {
+  max-width: 600px;
+}
+
+.project-item img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.project-item h3 {
+  margin-top: 15px;
+  font-size: 1.25em;
+}
+
+.btn {
+  display: inline-block;
+  padding: 10px 20px;
+  color: $background-color;
+  text-decoration: none;
+  border-radius: 5px;
+  transition: background 0.3s;
+}
+
+.highlight {
+  background-color: #2d2d2d;
+  color: #e0e0e0;
+  padding: 10px 0;
+  margin-bottom: 10px;
+  border-radius: 5px;
+  overflow-x: auto;
+}
+
+.highlight .k { color: #c792ea; }
+.highlight .nb { color: #82aaff; }
+.highlight .s { color: #c3e88d; }
+.highlight .mi { color: #f78c6c; }
+.highlight .c { color: #9aa2b1; }
+.highlight .p { color: #89ddff; }
+.highlight .o { color: #ff5370; }
+
+.profile-image {
+  float: left;
+  margin: 20px 25px 25px 0;
+  width: 150px;
+  vertical-align: top;
+}
+
+.project-image {
+  float: left;
+  margin: 20px 25px 25px 0;
+  max-width: 200px;
+  vertical-align: top;
+}
+
+.inline-image {
+  max-width: 350px;
+  margin: 0px 25px 15px 25px;
+  vertical-align: top;
+
+  &-l {
+    @extend .inline-image;
+    float: left;
+    margin-left: 0;
+  }
+
+  &-r {
+    @extend .inline-image;
+    float: right;
+    margin-right: 0;
+  }
+}
+
+.profile-image, .project-image {
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+
+.gallery-container {
+  display: flex;
+  justify-content: center;
+  margin: auto;
+}
+
+.project-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 20px;
+  padding: 20px;
+  margin: 0 auto;
+  max-width: 100%;
+}
+
+.gallery-item {
+  text-align: center;
+  transition: transform 0.3s ease;
+  max-width: 250px; 
+}
+
+// aspect-ratio crops whatever shape of image a student uploads into a square
+// card, so gallery rows stay even. (The `height: 85%` this replaces did nothing:
+// a percentage height needs a parent of fixed height, and this parent is auto.)
+.gallery-item img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.gallery-item p {
+  margin: 13px 0;
+  font-size: .9rem;
+  color: $text-color;
+}
+
+.gallery-item a {
+  text-decoration: none;
+}
+
+.gallery-item:hover {
+  transform: scale(1.05); 
+}
+
+.project-image {
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.back-arrow {
+  display: inline-block;
+  font-size: 1.1em;
+  color: $text-color;
+  text-decoration: none;
+  margin-bottom: 1em;
+  font-weight: bold;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.back-arrow:hover {
+  text-decoration: underline;
+  transform: translateX(-4px);
+}
+
+
